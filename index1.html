@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PRODIGY INFOTECH · Task-01 · Responsive Landing Page</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0f1a;
+    --bg-alt:#0f1526;
+    --card:#11182d;
+    --text:#e6e9f2;
+    --muted:#a9b2c7;
+    --brand:#8a7cfb;
+    --brand-2:#00d4ff;
+    --accent:#4df0c8;
+    --danger:#ff7676;
+    --shadow: 0 10px 30px rgba(0,0,0,.25);
+    --radius: 16px;
+    --nav-h: 72px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+    color:var(--text); background: radial-gradient(1200px 700px at 20% -10%, #1b2350 0%, transparent 60%) ,
+                       radial-gradient(1200px 700px at 120% 10%, #00324a 0%, transparent 60%),
+                       linear-gradient(180deg, var(--bg) 0%, #060913 100%);
+  }
+
+  /* ======= NAVBAR ======= */
+  .nav-wrap{
+    position:fixed; inset-inline:0; top:0; height:var(--nav-h); z-index:9999;
+    transition: transform .3s ease;
+  }
+  nav{
+    height:100%;
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1200px; margin:0 auto; padding:0 20px;
+    backdrop-filter:saturate(140%) blur(10px);
+    background: color-mix(in oklab, #0a0f1c 70%, transparent);
+    border-bottom:1px solid color-mix(in oklab, var(--brand) 20%, transparent);
+  }
+  .brand{
+    display:flex; align-items:center; gap:.75rem; text-decoration:none; color:var(--text);
+    font-weight:700; letter-spacing:.5px;
+  }
+  .logo{
+    width:42px; height:42px; border-radius:12px;
+    background: conic-gradient(from 210deg, var(--brand), var(--brand-2), var(--accent), var(--brand));
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.15), 0 8px 20px rgba(0,0,0,.35);
+  }
+  .brand small{display:block; font-weight:600; color:var(--muted); line-height:1}
+  .brand span{display:block; margin-top:-2px}
+
+  .menu{
+    display:flex; align-items:center; gap:.25rem;
+    list-style:none; margin:0; padding:0;
+  }
+  .menu a{
+    --pad: 10px 14px;
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:var(--pad); border-radius:12px;
+    text-decoration:none; color:var(--text); font-weight:600; font-size:.95rem;
+    position:relative; transition: all .25s ease;
+  }
+  .menu a .dot{
+    width:6px; height:6px; border-radius:50%; background:transparent; transition:transform .25s ease, background .25s ease;
+  }
+  .menu a:hover{
+    background: color-mix(in oklab, var(--brand) 20%, transparent);
+    transform: translateY(-1px);
+  }
+  .menu a:hover .dot{ background:var(--accent); transform:scale(1.3); }
+  .menu a.active{
+    background: linear-gradient(90deg, color-mix(in oklab, var(--brand) 25%, transparent), color-mix(in oklab, var(--brand-2) 25%, transparent));
+    outline:1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+  }
+
+  /* Scroll state */
+  .scrolled nav{
+    background: color-mix(in oklab, #0a0f1c 88%, transparent);
+    border-bottom-color: color-mix(in oklab, var(--brand) 35%, transparent);
+    box-shadow: var(--shadow);
+  }
+
+  /* ======= HERO ======= */
+  .hero{
+    min-height:calc(100svh - var(--nav-h));
+    padding: calc(var(--nav-h) + 40px) 20px 60px;
+    display:grid; place-items:center;
+  }
+  .hero-inner{
+    display:grid; gap:22px; max-width:1000px; margin:0 auto; text-align:center;
+    background: color-mix(in oklab, var(--card) 76%, transparent);
+    border:1px solid color-mix(in oklab, var(--brand) 25%, transparent);
+    border-radius: calc(var(--radius) + 6px);
+    padding:38px;
+    box-shadow: var(--shadow);
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap:.6rem;
+    font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; color:var(--muted);
+  }
+  .kicker .pill{
+    padding:.3rem .6rem; border-radius:999px; background: color-mix(in oklab, var(--brand) 30%, transparent);
+    color:white; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+  }
+  h1{
+    margin:0; font-size:clamp(2rem, 5vw, 3.25rem); line-height:1.1;
+    background: linear-gradient(90deg, var(--brand) 0%, var(--brand-2) 60%, var(--accent) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{
+    margin:0 auto; max-width:60ch; color:var(--muted); font-size:clamp(1rem, 2.3vw, 1.1rem);
+  }
+  .cta{
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px;
+  }
+  .btn{
+    border:0; cursor:pointer; padding:12px 18px; border-radius:14px; font-weight:700; font-size:1rem;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{
+    color:#061018; background:linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+    box-shadow: 0 10px 20px rgba(138,124,251,.25);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    color:var(--text); background:transparent; outline:1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+  }
+  .btn-ghost:hover{ background: color-mix(in oklab, var(--brand) 20%, transparent); }
+
+  /* ======= SECTIONS ======= */
+  section{
+    padding:80px 20px; max-width:1200px; margin:0 auto;
+  }
+  .grid{
+    display:grid; gap:20px; grid-template-columns:repeat(12,1fr);
+  }
+  .card{
+    grid-column: span 4;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--card) 88%, transparent), color-mix(in oklab, #0b1225 88%, transparent));
+    border:1px solid color-mix(in oklab, var(--brand) 25%, transparent);
+    border-radius: var(--radius); padding:22px; box-shadow: var(--shadow);
+  }
+  .card h3{margin:0 0 8px}
+  .meta{ color:var(--muted); font-size:.9rem }
+
+  /* ======= FOOTER ======= */
+  footer{
+    padding:40px 20px 80px; color:var(--muted); text-align:center;
+  }
+
+  /* ======= MOBILE ======= */
+  .hamburger{
+    display:none; background:transparent; border:1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+    width:44px; height:44px; border-radius:12px; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .hamburger span, .hamburger::before, .hamburger::after{
+    content:""; display:block; width:20px; height:2px; background:var(--text); transition:transform .25s ease, opacity .25s ease;
+  }
+  .hamburger::before{ transform: translateY(-6px); }
+  .hamburger::after{ transform: translateY(6px); }
+
+  @media (max-width: 860px){
+    .menu{ 
+      position:fixed; inset-inline:16px; top:calc(var(--nav-h) + 10px);
+      flex-direction:column; align-items:stretch; gap:8px; padding:12px;
+      background: color-mix(in oklab, #0a0f1c 90%, transparent);
+      border:1px solid color-mix(in oklab, var(--brand) 30%, transparent);
+      border-radius:16px; box-shadow: var(--shadow);
+      transform: translateY(-20px); opacity:0; pointer-events:none; transition: all .25s ease;
+    }
+    .menu.open{ transform: translateY(0); opacity:1; pointer-events:auto; }
+    .menu a{ justify-content:space-between; padding:14px; }
+    .hamburger{ display:inline-flex; }
+  }
+  .hamburger.active span{opacity:0}
+  .hamburger.active::before{ transform: rotate(45deg); }
+  .hamburger.active::after{ transform: rotate(-45deg); }
+
+  /* Demo anchor offset fix */
+  .anchor{
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= FIXED NAV ======= -->
+<div class="nav-wrap" id="navWrap">
+  <nav aria-label="Primary">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <small>PRODIGY INFOTECH</small>
+        <span>Comillas Negras · Task-01</span>
+      </div>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+    </button>
+
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="nav-link active"><span class="dot"></span>Home</a></li>
+      <li><a href="#features" class="nav-link"><span class="dot"></span>Features</a></li>
+      <li><a href="#about" class="nav-link"><span class="dot"></span>About</a></li>
+      <li><a href="#contact" class="nav-link"><span class="dot"></span>Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- ======= HERO / HOME ======= -->
+<header id="top" class="hero anchor">
+  <div class="hero-inner" id="home">
+    <div class="kicker">
+      <span class="pill">01</span>
+      Responsive Landing Page
+    </div>
+    <h1>Elegant, Interactive Navigation that Reacts on Scroll & Hover</h1>
+    <p class="sub">
+      This demo showcases a fixed navigation bar that changes style when you scroll,
+      and adds subtle micro-interactions on hover. Built with clean HTML, modern CSS, and a sprinkle of JavaScript.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#features">Explore Features</a>
+      <a class="btn btn-ghost" href="#about">Learn More</a>
+    </div>
+  </div>
+</header>
+
+<!-- ======= FEATURES ======= -->
+<section id="features" class="anchor">
+  <div class="grid">
+    <article class="card">
+      <h3>Fixed & Visible</h3>
+      <p class="meta">Always accessible across pages/sections</p>
+      <p>The navbar stays pinned to the top for rapid navigation, enhancing UX and brand recall.</p>
+    </article>
+    <article class="card">
+      <h3>Scroll-Aware</h3>
+      <p class="meta">Dynamic background & border on scroll</p>
+      <p>As you move down the page, the menu subtly gains contrast and a soft shadow.</p>
+    </article>
+    <article class="card">
+      <h3>Hover Delight</h3>
+      <p class="meta">Micro-interactions for feedback</p>
+      <p>Menu items highlight with tinted backgrounds and animated dots for instant affordance.</p>
+    </article>
+    <article class="card">
+      <h3>Responsive</h3>
+      <p class="meta">Mobile-first with hamburger</p>
+      <p>The layout gracefully adapts with a slide-down panel and animated close icon.</p>
+    </article>
+    <article class="card">
+      <h3>Accessible</h3>
+      <p class="meta">Semantic roles & labels</p>
+      <p>Landmarks and controls include ARIA labels; large touch targets improve usability.</p>
+    </article>
+    <article class="card">
+      <h3>Easy to Integrate</h3>
+      <p class="meta">Drop-in single file</p>
+      <p>All CSS & JS are inline—copy, paste, and customize brand colors to match your identity.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ======= ABOUT ======= -->
+<section id="about" class="anchor">
+  <div class="grid">
+    <article class="card" style="grid-column:span 12;">
+      <h3>About This Build</h3>
+      <p>
+        Crafted for <strong>PRODIGY INFOTECH</strong> · <strong>Comillas Negras</strong> · <strong>Task-01</strong>,
+        this landing page demonstrates a clean, modern navbar with scroll/hover interactivity and a responsive layout.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ======= CONTACT ======= -->
+<section id="contact" class="anchor">
+  <div class="grid">
+    <article class="card" style="grid-column:span 6;">
+      <h3>Say Hello</h3>
+      <p class="meta">We’d love to hear from you</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks! This is a demo.');">
+        <div style="display:grid; gap:10px">
+          <input required placeholder="Your Name" style="padding:12px 14px; border-radius:12px; border:1px solid #283250; background:#0b1225; color:var(--text)">
+          <input required type="email" placeholder="Your Email" style="padding:12px 14px; border-radius:12px; border:1px solid #283250; background:#0b1225; color:var(--text)">
+          <textarea rows="5" placeholder="Message" style="padding:12px 14px; border-radius:12px; border:1px solid #283250; background:#0b1225; color:var(--text)"></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </div>
+      </form>
+    </article>
+    <article class="card" style="grid-column:span 6;">
+      <h3>Quick Links</h3>
+      <ul style="list-style:none; padding:0; margin:0; display:grid; gap:8px">
+        <li><a class="nav-link" href="#home">Back to Top</a></li>
+        <li><a class="nav-link" href="#features">Features</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> PRODIGY INFOTECH · Task-01 · Responsive Landing Page
+</footer>
+
+<script>
+  // Elements
+  const navWrap = document.getElementById('navWrap');
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('menu');
+  const links = document.querySelectorAll('.nav-link');
+  const yearEl = document.getElementById('year');
+
+  // Year
+  yearEl.textContent = new Date().getFullYear();
+
+  // Scroll: toggle nav "scrolled" style
+  const SCROLL_TRIGGER = 10;
+  const onScroll = () => {
+    if (window.scrollY > SCROLL_TRIGGER) {
+      navWrap.classList.add('scrolled');
+    } else {
+      navWrap.classList.remove('scrolled');
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Mobile menu toggle
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    menu.classList.toggle('open');
+  });
+  // Close menu on link click (mobile)
+  links.forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    hamburger.classList.remove('active');
+  }));
+
+  // Update active link based on section in view
+  const sections = [...document.querySelectorAll('.anchor')];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      if (entry.isIntersecting && id) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      }
+    });
+  }, { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 });
+  sections.forEach(sec => observer.observe(sec));
+
+  // Keyboard accessibility for hamburger
+  hamburger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); hamburger.click();
+    }
+  });
+</script>
+</body>
+</html>
